@@ -8,6 +8,9 @@ import hashlib
 import os
 import time
 import webbrowser
+from PIL import Image
+# import cv2
+
 
 try:
     import cStringIO as io
@@ -69,19 +72,16 @@ class WebSocket(tornado.websocket.WebSocketHandler):
     def loop(self):
         """Sends camera images in an infinite loop."""
         try:
-            sio = io.BytesIO() # for Python3
-        except AttributeError:
-            sio = io.StringIO()  # for Python2
+            if args.use_usb:
+                _, frame = camera.read()
+                img = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
+                sio = io.BytesIO()
+                img.save(sio, "JPEG")
+                jpeg_bytes = sio.getvalue()
+            else:
+                jpeg_bytes = capture_frame()
+            self.write_message(base64.b64encode(jpeg_bytes))
 
-        if args.use_usb:
-            _, frame = camera.read()
-            img = Image.fromarray(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
-            img.save(sio, "JPEG")
-        else:
-            camera.capture(sio, "jpeg", use_video_port=True)
-
-        try:
-            self.write_message(base64.b64encode(sio.getvalue()))
         except tornado.websocket.WebSocketClosedError:
             self.camera_loop.stop()
 
@@ -101,13 +101,20 @@ parser.add_argument("--usb-id", type=int, default=0, help="The "
 args = parser.parse_args()
 
 if args.use_usb:
-    import cv2
-    from PIL import Image
     camera = cv2.VideoCapture(args.usb_id)
 else:
-    import picamera
-    camera = picamera.PiCamera()
-    camera.start_preview()
+    from picamera2 import Picamera2
+    camera = Picamera2()
+    camera.stop()
+    camera.configure(camera.create_still_configuration())
+    camera.start()
+
+def capture_frame():
+    frame = camera.capture_array()
+    img = Image.fromarray(frame)
+    sio = io.BytesIO()
+    img.save(sio, "JPEG")
+    return sio.getvalue()
 
 resolutions = {"high": (1280, 720), "medium": (640, 480), "low": (320, 240)}
 if args.resolution in resolutions:
@@ -116,7 +123,11 @@ if args.resolution in resolutions:
         camera.set(3, w)
         camera.set(4, h)
     else:
-        camera.resolution = resolutions[args.resolution]
+        w, h = resolutions[args.resolution]
+        config = camera.create_still_configuration(main={"size": (w, h)})
+        camera.stop()
+        camera.configure(config)
+        camera.start()
 else:
     raise Exception("%s not in resolution options." % args.resolution)
 
@@ -127,7 +138,5 @@ handlers = [(r"/", IndexHandler), (r"/login", LoginHandler),
 secret = base64.b64encode(os.urandom(50)).decode('ascii')
 application = tornado.web.Application(handlers, cookie_secret=secret)
 application.listen(args.port)
-
-webbrowser.open("http://localhost:%d/" % args.port, new=2)
 
 tornado.ioloop.IOLoop.instance().start()
