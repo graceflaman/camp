@@ -110,9 +110,9 @@ else:
     camera.configure(camera.create_still_configuration())
     camera.start()
     print("started camera")
-    print(camera.camera_properties)
-    success = camera.autofocus_cycle()
-    print(success)
+    camera.set_controls({"AfMode": controls.AfModeEnum.Continuous})
+    # success = camera.autofocus_cycle()
+    # print(success)
     print("autofocus_cycle complete")
 
 def capture_frame():
