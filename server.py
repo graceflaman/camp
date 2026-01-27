@@ -129,6 +129,8 @@ if args.resolution in resolutions:
         camera.stop()
         camera.configure(config)
         camera.start()
+        camera.set_controls({"AfMode": controls.AfModeEnum.Continuous})  # Range depends on camera module })
+        camera.set_controls({"AfRange": controls.AfRangeEnum.Macro})
 else:
     raise Exception("%s not in resolution options." % args.resolution)
 
