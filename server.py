@@ -20,6 +20,7 @@ except ImportError:
 import tornado.web
 import tornado.websocket
 from tornado.ioloop import PeriodicCallback
+from libcamera import controls
 
 # Hashed password for comparison and a cookie for login cache
 ROOT = os.path.normpath(os.path.dirname(__file__))
@@ -108,6 +109,8 @@ else:
     camera.stop()
     camera.configure(camera.create_still_configuration())
     camera.start()
+    camera.set_controls({"AfMode": controls.AfModeEnum.Auto})
+    camera.set_controls({"AfTrigger": controls.AfTriggerEnum.Start})
 
 def capture_frame():
     frame = camera.capture_array()
