@@ -109,8 +109,6 @@ else:
     camera.stop()
     camera.configure(camera.create_still_configuration())
     camera.start()
-    camera.set_controls({"AfMode": controls.AfModeEnum.Continuous})  # Range depends on camera module })
-    camera.set_controls({"AfRange": controls.AfRangeEnum.Macro})
 
 def capture_frame():
     frame = camera.capture_array()
@@ -131,6 +129,10 @@ if args.resolution in resolutions:
         camera.stop()
         camera.configure(config)
         camera.start()
+        camera.set_controls({"AfMode": controls.AfModeEnum.Continuous})  # Range depends on camera module })
+        camera.set_controls({"AfRange": controls.AfRangeEnum.Macro})
+        camera_props = camera.camera_properties
+        print("PixelArrayActiveAreas:", camera_props.get("PixelArrayActiveAreas"))
 else:
     raise Exception("%s not in resolution options." % args.resolution)
 
