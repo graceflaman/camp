@@ -111,8 +111,9 @@ else:
     camera.start()
     print("started camera")
     print(camera.camera_properties)
-    camera.set_controls({"LensPosition": 5.0})
-    print("adjusted Lens position to 5.0")
+    success = camera.autofocus_cycle()
+    print(success)
+    print("autofocus_cycle complete")
 
 def capture_frame():
     frame = camera.capture_array()
