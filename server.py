@@ -110,6 +110,7 @@ else:
     camera.configure(camera.create_still_configuration())
     camera.start()
     print("started camera")
+    print(camera.camera_properties())
     camera.set_controls({"AfMode": controls.AfModeEnum.Auto})
     camera.set_controls({"AfTrigger": controls.AfTriggerEnum.Start})
     print("set AfMode, AfTrigger")
