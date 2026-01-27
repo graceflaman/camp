@@ -109,13 +109,8 @@ else:
     camera.stop()
     camera.configure(camera.create_still_configuration())
     camera.start()
-    print("started camera")
-    camera.set_controls({"AfMode": controls.AfModeEnum.Manual,
-                         "LensPosition": 9.0})  # Range depends on camera module })
-    # camera.set_controls({"AfRange": controls.AfRangeEnum.Macro})
-    # success = camera.autofocus_cycle()
-    # print(success)
-    print("autofocus_cycle complete")
+    camera.set_controls({"AfMode": controls.AfModeEnum.Continuous})  # Range depends on camera module })
+    camera.set_controls({"AfRange": controls.AfRangeEnum.Macro})
 
 def capture_frame():
     frame = camera.capture_array()
