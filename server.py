@@ -20,6 +20,7 @@ except ImportError:
 import tornado.web
 import tornado.websocket
 from tornado.ioloop import PeriodicCallback
+from libcamera import controls
 
 # Hashed password for comparison and a cookie for login cache
 ROOT = os.path.normpath(os.path.dirname(__file__))
