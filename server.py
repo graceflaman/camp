@@ -126,6 +126,7 @@ if args.resolution in resolutions:
     else:
         w, h = resolutions[args.resolution]
         config = camera.create_still_configuration(main={"size": (w, h)})
+        config["sensor"]["crop"] = (1000, 800, 1920, 1080)
         camera.stop()
         camera.configure(config)
         camera.start()
