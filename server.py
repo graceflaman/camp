@@ -132,8 +132,7 @@ if args.resolution in resolutions:
         camera.start()
         camera.set_controls({"AfMode": controls.AfModeEnum.Continuous})  # Range depends on camera module })
         camera.set_controls({"AfRange": controls.AfRangeEnum.Macro})
-        camera_props = camera.camera_properties
-        print("PixelArrayActiveAreas:", camera_props.get("PixelArrayActiveAreas"))
+        camera.set_controls({"ScalarCrop": (1000, 800, 2304, 1246)})
 else:
     raise Exception("%s not in resolution options." % args.resolution)
 
