@@ -111,6 +111,7 @@ else:
     camera.start()
     print("started camera")
     camera.set_controls({"AfMode": controls.AfModeEnum.Continuous})
+    camera.set_controls({"AfRange": controls.AfModeEnum.Macro})
     # success = camera.autofocus_cycle()
     # print(success)
     print("autofocus_cycle complete")
