@@ -111,9 +111,8 @@ else:
     camera.start()
     print("started camera")
     print(camera.camera_properties)
-    camera.set_controls({"AfMode": controls.AfModeEnum.Auto})
-    camera.set_controls({"AfTrigger": controls.AfTriggerEnum.Start})
-    print("set AfMode, AfTrigger")
+    camera.set_controls({"LensPosition": 5.0})
+    print("adjusted Lens position to 5.0")
 
 def capture_frame():
     frame = camera.capture_array()
