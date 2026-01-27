@@ -111,7 +111,7 @@ else:
     camera.start()
     print("started camera")
     camera.set_controls({"AfMode": controls.AfModeEnum.Manual,
-                         "LensPosition": 10.0})  # Range depends on camera module })
+                         "LensPosition": 9.0})  # Range depends on camera module })
     # camera.set_controls({"AfRange": controls.AfRangeEnum.Macro})
     # success = camera.autofocus_cycle()
     # print(success)
